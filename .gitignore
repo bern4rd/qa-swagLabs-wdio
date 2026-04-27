@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+package-lock.json
+
+# Resultados de Testes e Relatórios
+allure-results/
+allure-report/
+.allure/
+
+# Logs e Temporários
+*.log
+npm-debug.log*
+.DS_Store
+.DS_Store?
+.idea/
+.vscode/
+
+# Binários (App)
+# Permitindo o APK para o CI rodar no Github Actions
+!app/*.apk 
+
+# WebdriverIO / Appium
+.wdio-cache/
+errorShots/
