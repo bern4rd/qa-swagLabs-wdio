@@ -15,6 +15,7 @@ class CartPage {
     }
 
     public async proceedToCheckout () {
+        await browser.pause(2000); // Pausa extra para o CI
         await this.checkoutBtn.waitForDisplayed();
         await this.checkoutBtn.click();
     }

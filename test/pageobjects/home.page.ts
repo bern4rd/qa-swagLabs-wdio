@@ -44,6 +44,7 @@ class HomePage {
         }
         await buttons[index].waitForDisplayed();
         await buttons[index].click();
+        await browser.pause(1000); // Garante que o clique foi processado
     }
 
     public async goToCart () {
