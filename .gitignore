@@ -1,6 +1,5 @@
 # Dependências
 node_modules/
-package-lock.json
 
 # Resultados de Testes e Relatórios
 allure-results/
