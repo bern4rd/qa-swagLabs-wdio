@@ -1,37 +1,37 @@
-# run-tests.ps1 - Orquestrador de Automação SauceLabs Mobile
+# run-tests.ps1 - SauceLabs Mobile Automation Orchestrator
 $ErrorActionPreference = "Stop"
 
-# 1. Garantir ambiente básico (System32 no PATH local do script)
+# 1. Ensure basic environment (System32 in local script PATH)
 $env:PATH = "C:\Windows\System32;C:\Windows\System32\Wbem;" + $env:PATH
 
-Write-Host "--- INICIANDO ORQUESTRADOR DE TESTES ---" -ForegroundColor Cyan
+Write-Host "--- STARTING TEST ORCHESTRATOR ---" -ForegroundColor Cyan
 
-# 2. Verificar dependências
+# 2. Verify dependencies
 try {
-    Write-Host "[1/6] Verificando dependências..."
+    Write-Host "[1/6] Verifying dependencies..."
     adb version | Out-Null
     npm -v | Out-Null
 } catch {
-    Write-Error "Dependência não encontrada. Verifique se ADB e Node.js estão instalados."
+    Write-Error "Dependency not found. Check if ADB and Node.js are installed."
     exit 1
 }
 
-# 3. Ligar o Emulador se necessário
-Write-Host "[2/6] Verificando emulador..."
+# 3. Start Emulator if necessary
+Write-Host "[2/6] Verifying emulator..."
 $devices = adb devices | Select-String "\tdevice"
 $avdName = "nightwatch-android-11"
 $emulatorPath = "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe"
 
-if (-not (Test-Path $emulatorPath)) { $emulatorPath = "emulator" } # Fallback se não achar o moderno
+if (-not (Test-Path $emulatorPath)) { $emulatorPath = "emulator" } # Fallback if modern path not found
 
 if ($null -eq $devices) {
-    Write-Host "Nenhum dispositivo encontrado. Ligando emulador (HEADLESS): $avdName" -ForegroundColor Yellow
-    # Flags brutais para invisibilidade: -no-window -no-audio -no-boot-anim -gpu off
+    Write-Host "No device found. Starting emulator (HEADLESS): $avdName" -ForegroundColor Yellow
+    # Stealth flags: -no-window -no-audio -no-boot-anim -gpu off
     Start-Process $emulatorPath -ArgumentList "-avd $avdName", "-no-window", "-no-audio", "-no-boot-anim", "-gpu off", "-no-snapshot-save"
     
-    Write-Host "Aguardando boot do Android no fundo..."
+    Write-Host "Waiting for Android background boot..."
     $booted = $false
-    $timeout = 20 # 20 tentativas de 10 segundos = ~3 minutos
+    $timeout = 20 # 20 attempts of 10 seconds = ~3 minutes
     $count = 0
     
     while (-not $booted -and $count -lt $timeout) {
@@ -39,7 +39,7 @@ if ($null -eq $devices) {
             $status = adb shell getprop sys.boot_completed 2>$null
             if ($status -match "1") {
                 $booted = $true
-                Write-Host "`nAndroid acordou! Esticando os braços..." -ForegroundColor Green
+                Write-Host "`nAndroid is awake! Stretching arms..." -ForegroundColor Green
                 Start-Sleep -Seconds 10
             } else {
                 Write-Host "." -NoNewline
@@ -54,37 +54,37 @@ if ($null -eq $devices) {
     }
     
     if (-not $booted) {
-        Write-Error "O emulador demorou demais para ligar. Abortando."
+        Write-Error "Emulator took too long to start. Aborting."
         exit 1
     }
 } else {
-    Write-Host "Dispositivo pronto para caça!" -ForegroundColor Green
+    Write-Host "Device ready for hunting!" -ForegroundColor Green
 }
 
-# 4. Limpar resultados antigos
-Write-Host "[3/6] Limpando resultados antigos..."
+# 4. Clean old results
+Write-Host "[3/6] Cleaning old results..."
 if (Test-Path "./allure-results") { Remove-Item -Recurse -Force "./allure-results" }
 if (Test-Path "./allure-report") { Remove-Item -Recurse -Force "./allure-report" }
 
-# 5. Executar SMOKE TEST
-Write-Host "[4/6] Executando SMOKE TEST (Login)..." -ForegroundColor Cyan
+# 5. Execute SMOKE TEST
+Write-Host "[4/6] Running SMOKE TEST (Login)..." -ForegroundColor Cyan
 npm run test:smoke
 $smokeExitCode = $LASTEXITCODE
 
 if ($smokeExitCode -ne 0) {
-    Write-Host "!!! SMOKE TEST FALHOU !!!" -ForegroundColor Red
-    Write-Host "Abortando execução da suíte principal por segurança." -ForegroundColor Yellow
+    Write-Host "!!! SMOKE TEST FAILED !!!" -ForegroundColor Red
+    Write-Host "Aborting main suite execution for safety." -ForegroundColor Yellow
 } else {
-    Write-Host "--- SMOKE TEST PASSOU ---" -ForegroundColor Green
+    Write-Host "--- SMOKE TEST PASSED ---" -ForegroundColor Green
 
-    # 6. Executar Restante da Suíte
-    Write-Host "[5/6] Executando Suíte Principal (E2E)..." -ForegroundColor Cyan
+    # 6. Run remaining Suite
+    Write-Host "[5/6] Running Main Suite (E2E)..." -ForegroundColor Cyan
     npm run test:rest
 }
 
-# 7. Gerar Relatório Allure
-Write-Host "[6/6] Gerando relatório Allure..." -ForegroundColor Cyan
+# 7. Generate Allure Report
+Write-Host "[6/6] Generating Allure report..." -ForegroundColor Cyan
 npm run allure:generate
 
-Write-Host "--- PROCESSO CONCLUÍDO ---" -ForegroundColor Cyan
-Write-Host "Para abrir o relatório: npm run allure:open"
+Write-Host "--- PROCESS COMPLETE ---" -ForegroundColor Cyan
+Write-Host "To open report: npm run allure:open"

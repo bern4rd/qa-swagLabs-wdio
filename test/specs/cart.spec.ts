@@ -20,7 +20,7 @@ describe('Cart Functionality', () => {
     it('TC-Cart-02: should remove an item from the cart', async () => {
         await CartPage.removeItem(0);
         
-        // Asserção robusta que aguarda o elemento sumir
+        // Robust assertion that waits for element to disappear
         await expect(CartPage.cartItems).toBeElementsArrayOfSize(0);
         
         // Go back to Home for other tests

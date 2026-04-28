@@ -1,33 +1,33 @@
 # SauceLabs Mobile Automation - WebdriverIO
 
-Projeto de automação mobile para o aplicativo da SauceLabs (Android) utilizando **WebdriverIO**, **Appium** e **PowerShell**.
+Mobile automation project for the SauceLabs app (Android) using **WebdriverIO**, **Appium**, and **PowerShell**.
 
-## 🚀 Funcionalidades
-- **Orquestrador Robusto**: Script `run-tests.ps1` que gerencia o ciclo de vida completo.
-- **Headless Mode**: Emulador Android inicia automaticamente em modo invisível.
-- **Smoke Test Integrado**: Validação de Login antes de rodar a suíte completa.
-- **Relatórios**: Allure Report integrado com evidências.
+## 🚀 Features
+- **Robust Orchestrator**: `run-tests.ps1` script manages the full lifecycle.
+- **Headless Mode**: Android Emulator starts automatically in invisible mode.
+- **Integrated Smoke Test**: Login validation before running the full suite.
+- **Reporting**: Integrated Allure Report with evidence.
 
-## 🛠️ Pré-requisitos
-- Node.js instalado.
-- Android SDK configurado (variável `ANDROID_HOME` e `emulator` no PATH).
-- Emulador Android criado com o nome: `nightwatch-android-11`.
-- PowerShell (para Windows).
+## 🛠️ Prerequisites
+- Node.js installed.
+- Android SDK configured (`ANDROID_HOME` variable and `emulator` in PATH).
+- Android Emulator created with the name: `nightwatch-android-11`.
+- PowerShell (for Windows).
 
-## 🏃 Como Rodar
-Basta um único comando para verificar ambiente, ligar emulador e rodar os testes:
+## 🏃 How to Run
+Single command to verify environment, start emulator, and run tests:
 ```bash
 npm test
 ```
 
-## 📊 Relatórios
-Para gerar e abrir o relatório Allure após os testes:
+## 📊 Reports
+To generate and open the Allure report after tests:
 ```bash
 npm run allure:open
 ```
 
-## 🏗️ Estrutura
-- `test/specs`: Arquivos de teste (Login, Cart, Checkout, etc).
-- `test/pageobjects`: Mapeamento de elementos e métodos (POM).
-- `run-tests.ps1`: Orquestrador principal.
-- `wdio.conf.ts`: Configurações do WebdriverIO.
+## 🏗️ Structure
+- `test/specs`: Test files (Login, Cart, Checkout, etc).
+- `test/pageobjects`: Element mapping and methods (POM).
+- `run-tests.ps1`: Main orchestrator.
+- `wdio.conf.ts`: WebdriverIO configurations.
